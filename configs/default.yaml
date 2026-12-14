@@ -1,0 +1,76 @@
+# =============================================================================
+# 精密运动平台几何误差辨识与定位补偿 —— 默认实验配置
+# -----------------------------------------------------------------------------
+# 单位约定（全工程统一）:
+#   平台位置 / 目标位置 / 测量位置 : mm
+#   定位误差 / 测量噪声 / 异常值   : μm (1 mm = 1000 μm)
+#   温度                          : °C，相对参考温度 ΔT = T - T_ref
+#   误差系数: a0,b0 -> μm; a1,a2,b1,b2 -> μm/mm; a3,b3 -> μm/°C
+# =============================================================================
+
+project:
+  name: precision-stage-calibration
+  random_seed: 20260101     # 主随机种子（用于方案生成等确定性环节）
+  n_seeds: 20               # 蒙特卡洛独立随机种子数
+  results_dir: results
+
+stage:
+  size_x_mm: 200.0
+  size_y_mm: 150.0
+  # 允许测量/定位的物理范围（相对平台边缘留 5 mm 安全边距）
+  allowed_margin_mm: 5.0
+  # 标定候选点网格内缩范围（相对平台边缘 15 mm，避免极限位置）
+  calibration_margin_mm: 15.0
+  temperature_reference_c: 20.0
+  temperature_levels_c: [20.0, 22.5, 25.0]   # 三个温度水平，覆盖 +5 °C
+
+# 真实仿真参数（仅用于数据生成与独立验证；辨识算法不可见）
+true_parameters:
+  a: [1.50, 0.040, 0.012, 0.35]   # Δx = a0 + a1*x + a2*y + a3*ΔT
+  b: [-1.00, 0.008, -0.050, 0.25] # Δy = b0 + b1*x + b2*y + b3*ΔT
+  # 模型失配项（实验六启用）：在真实模型中引入轻微二阶非线性/未建模热漂移
+  mismatch:
+    enabled: false
+    x2_um_per_mm2: 0.00030      # δx += kx2 * x^2        (200 mm 处约 12 μm)
+    y2_um_per_mm2: -0.00037     # δy += ky2 * y^2        (150 mm 处约 8.3 μm)
+    xy_um_per_mm2: 0.00020      # δx += kxy * x * y      (200*150 mm² 处约 6 μm)
+    temp2_um_per_c2: 0.075      # δy += kt2 * (ΔT)^2     (ΔT=5 °C 处约 1.9 μm)
+
+calibration:
+  default_budget: 60             # 基础标定方案测量次数
+  candidate_grid: [11, 9]        # 候选标定点空间网格 11 × 9 = 99 个位置
+  min_measurements: 12           # 标定测量次数下限（8 参数 + 冗余）
+  max_measurements: 80           # 标定测量预算上限
+  min_temperature_levels: 2      # 至少两个温度水平
+  min_measurements_per_temperature: 2
+  min_temperature_span_c: 2.0    # 温度跨度下限，保证热漂移参数可辨识
+  noise_std_um: 0.5              # 基础高斯测量噪声（每轴）
+  outlier_fraction: 0.05         # 基础异常测量比例
+  outlier_min_um: 8.0            # 异常值幅值下限
+  outlier_max_um: 30.0           # 异常值幅值上限
+
+validation:
+  target_grid: [8, 6]            # 方案验证集空间网格（与标定候选点不重叠）
+  noise_std_um: 0.5              # 方案选择时使用的标定噪声
+  outlier_fraction: 0.05
+
+test:
+  target_grid: [10, 7]           # 最终独立测试集空间网格
+  observation_noise_um: 0.5      # 测试时观测噪声（仅用于区分“观测位置”）
+
+robust:
+  huber_delta: 1.345             # 95% 正态效率对应的 Huber 阈值（以残差尺度为单位）
+  max_iter: 100
+  tol: 1.0e-8
+
+experiments:
+  seeds: 20
+  outlier_fractions: [0.0, 0.05, 0.10, 0.20]
+  noise_levels_um: [0.1, 0.5, 1.0, 2.0]
+  budgets: [12, 16, 20, 24, 30, 40, 50, 60, 80]
+  random_schemes_per_budget: 6
+  scheme_rng_seed: 777
+  validation_seeds: 20
+  validation_seed_base: 1001
+  pareto_weights: [0.6, 0.2, 0.2]
+  layout_budget: 50            # 实验四布局对比预算（与多目标推荐方案的 50 次测量预算一致）

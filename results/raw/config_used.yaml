@@ -1,0 +1,92 @@
+project:
+  name: precision-stage-calibration
+  random_seed: 20260101
+  n_seeds: 20
+  results_dir: results
+stage:
+  size_x_mm: 200.0
+  size_y_mm: 150.0
+  allowed_margin_mm: 5.0
+  calibration_margin_mm: 15.0
+  temperature_reference_c: 20.0
+  temperature_levels_c:
+  - 20.0
+  - 22.5
+  - 25.0
+true_parameters:
+  a:
+  - 1.5
+  - 0.04
+  - 0.012
+  - 0.35
+  b:
+  - -1.0
+  - 0.008
+  - -0.05
+  - 0.25
+  mismatch:
+    enabled: false
+    x2_um_per_mm2: 0.0003
+    y2_um_per_mm2: -0.00037
+    xy_um_per_mm2: 0.0002
+    temp2_um_per_c2: 0.075
+calibration:
+  default_budget: 60
+  candidate_grid:
+  - 11
+  - 9
+  min_measurements: 12
+  max_measurements: 80
+  min_temperature_levels: 2
+  min_measurements_per_temperature: 2
+  min_temperature_span_c: 2.0
+  noise_std_um: 0.5
+  outlier_fraction: 0.05
+  outlier_min_um: 8.0
+  outlier_max_um: 30.0
+validation:
+  target_grid:
+  - 8
+  - 6
+  noise_std_um: 0.5
+  outlier_fraction: 0.05
+test:
+  target_grid:
+  - 10
+  - 7
+  observation_noise_um: 0.5
+robust:
+  huber_delta: 1.345
+  max_iter: 100
+  tol: 1.0e-08
+experiments:
+  seeds: 20
+  outlier_fractions:
+  - 0.0
+  - 0.05
+  - 0.1
+  - 0.2
+  noise_levels_um:
+  - 0.1
+  - 0.5
+  - 1.0
+  - 2.0
+  budgets:
+  - 12
+  - 16
+  - 20
+  - 24
+  - 30
+  - 40
+  - 50
+  - 60
+  - 80
+  random_schemes_per_budget: 6
+  scheme_rng_seed: 777
+  validation_seeds: 20
+  validation_seed_base: 1001
+  pareto_weights:
+  - 0.6
+  - 0.2
+  - 0.2
+  layout_budget: 50

@@ -1,0 +1,108 @@
+{
+  "truth_note": "以下参数仅用于生成仿真数据与独立验证，辨识算法不可见。",
+  "parameters": {
+    "a": [
+      1.5,
+      0.04,
+      0.012,
+      0.35
+    ],
+    "b": [
+      -1.0,
+      0.008,
+      -0.05,
+      0.25
+    ]
+  },
+  "parameter_units": {
+    "a0": "μm",
+    "a1": "μm/mm",
+    "a2": "μm/mm",
+    "a3": "μm/°C",
+    "b0": "μm",
+    "b1": "μm/mm",
+    "b2": "μm/mm",
+    "b3": "μm/°C"
+  },
+  "stage": {
+    "size_x_mm": 200.0,
+    "size_y_mm": 150.0,
+    "allowed_margin_mm": 5.0,
+    "calibration_margin_mm": 15.0,
+    "temperature_reference_c": 20.0,
+    "temperature_levels_c": [
+      20.0,
+      22.5,
+      25.0
+    ]
+  },
+  "mismatch": {
+    "enabled": false,
+    "x2_um_per_mm2": 0.0003,
+    "y2_um_per_mm2": -0.00037,
+    "xy_um_per_mm2": 0.0002,
+    "temp2_um_per_c2": 0.075
+  },
+  "extra": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "validation_targets": {
+      "name": "validation",
+      "n_targets": 144,
+      "n_unique_positions": 48,
+      "temperature_levels": [
+        0.0,
+        2.5,
+        5.0
+      ]
+    },
+    "test_targets": {
+      "name": "test",
+      "n_targets": 210,
+      "n_unique_positions": 70,
+      "temperature_levels": [
+        0.0,
+        2.5,
+        5.0
+      ]
+    },
+    "candidate_pool": {
+      "n_candidates": 297,
+      "n_positions": 99,
+      "temperature_levels_c": [
+        20.0,
+        22.5,
+        25.0
+      ],
+      "x_range_mm": [
+        15.0,
+        185.0
+      ],
+      "y_range_mm": [
+        15.0,
+        135.0
+      ]
+    },
+    "note": "仿真真值，仅用于生成数据与独立评价。"
+  }
+}

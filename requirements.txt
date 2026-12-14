@@ -1,0 +1,8 @@
+# 本工程仅使用 CPU，无 GPU、商业求解器或真实设备依赖。
+# 以下版本为本项目实际运行验证过的环境（Windows 11 + Python 3.14.7）。
+numpy>=2.3
+scipy>=1.16
+pandas>=3.0
+matplotlib>=3.11
+PyYAML>=6.0
+pytest>=9.0
